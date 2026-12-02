@@ -1,0 +1,2110 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TENSE MASTER: 16 TENSES MATCH</title>
+  <!-- Google Fonts: Press Start 2P & VT323 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =====================================================================
+       1. RETRO 8-BIT / 16-BIT DESIGN TOKENS & RESET
+       ===================================================================== */
+    :root {
+      --bg-void: #14182e;
+      --bg-grid: #1b213f;
+      --panel-dark: #1f2444;
+      --panel-header: #0d1021;
+      --border-ink: #090a14;
+      --parchment: #f4f1de;
+      --parchment-hover: #fffdf0;
+      --parchment-shadow: #d8d2b3;
+      --ink-dark: #1a1c2c;
+      --ink-muted: #4b506b;
+      --cobalt: #3b5dc9;
+      --cobalt-dark: #253d8a;
+      --emerald: #38b764;
+      --emerald-dark: #237c42;
+      --crimson: #b13e53;
+      --crimson-dark: #7a2434;
+      --gold: #ffcd75;
+      --gold-dark: #d99b38;
+      --cream-text: #f4f1de;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      border-radius: 0 !important;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      background-color: var(--bg-void);
+      background-image:
+        linear-gradient(to right, var(--bg-grid) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--bg-grid) 1px, transparent 1px);
+      background-size: 20px 20px;
+      color: var(--cream-text);
+      font-family: 'VT323', monospace;
+    }
+
+    /* Strict No-Scroll Single-Screen Fit on Desktop & Laptop */
+    @media (min-width: 740px) {
+      html, body {
+        height: 100vh;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+    }
+
+    /* =====================================================================
+       2. MAIN SINGLE-SCREEN CONTAINER
+       ===================================================================== */
+    .game-wrapper {
+      width: 100%;
+      max-width: 1040px;
+      padding: 10px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    @media (min-width: 740px) {
+      .game-wrapper {
+        height: 100%;
+        max-height: 750px;
+        justify-content: space-between;
+      }
+    }
+
+    /* Crisp Pixel Border & Hard Offset Shadow Utility */
+    .pixel-box {
+      border: 4px solid var(--border-ink);
+      box-shadow: 4px 4px 0px var(--border-ink);
+    }
+
+    .pixel-box-sm {
+      border: 3px solid var(--border-ink);
+      box-shadow: 3px 3px 0px var(--border-ink);
+    }
+
+    /* =====================================================================
+       3. TOP ARCADE HEADER & HUD BAR
+       ===================================================================== */
+    .top-hud {
+      background-color: var(--panel-dark);
+      padding: 8px 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .brand-block {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      background: var(--gold);
+      border: 3px solid var(--border-ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-family: 'Press Start 2P', monospace;
+      font-size: 13px;
+      color: var(--gold);
+      text-shadow: 2px 2px 0px var(--border-ink);
+      letter-spacing: 0.5px;
+      line-height: 1.3;
+    }
+
+    .brand-sub {
+      font-family: 'Press Start 2P', monospace;
+      font-size: 8px;
+      color: #a9b4d9;
+      margin-top: 3px;
+    }
+
+    .hud-stats {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .hud-chip {
+      background: var(--panel-header);
+      border: 3px solid var(--border-ink);
+      padding: 6px 8px;
+      font-family: 'Press Start 2P', monospace;
+      font-size: 8.5px;
+      color: var(--cream-text);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .hud-chip .val-gold {
+      color: var(--gold);
+    }
+
+    .hud-chip .val-green {
+      color: var(--emerald);
+    }
+
+    .hud-chip.clickable-dex {
+      cursor: pointer;
+      transition: transform 0.08s ease, background-color 0.1s ease;
+    }
+
+    .hud-chip.clickable-dex:hover {
+      background: #1a2142;
+      border-color: var(--gold);
+    }
+
+    .hearts-wrap {
+      display: inline-flex;
+      gap: 3px;
+      align-items: center;
+    }
+
+    .heart-icon {
+      color: #ff4d6d;
+      font-size: 11px;
+      line-height: 1;
+    }
+
+    .heart-icon.lost {
+      color: #3d4363;
+    }
+
+    .hud-btn {
+      font-family: 'Press Start 2P', monospace;
+      font-size: 8.5px;
+      padding: 7px 8px;
+      background: var(--parchment);
+      color: var(--ink-dark);
+      border: 3px solid var(--border-ink);
+      box-shadow: 3px 3px 0px var(--border-ink);
+      cursor: pointer;
+      transition: transform 0.06s ease, background-color 0.1s ease;
+    }
+
+    .hud-btn:hover {
+      background: var(--gold);
+    }
+
+    .hud-btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0px var(--border-ink);
+    }
+
+    .hud-btn.sfx-off,
+    .hud-btn.bgm-off {
+      background: #4e5473;
+      color: #cfd5eb;
+    }
+
+    /* =====================================================================
+       4. STAGE SELECTOR TABS (5 SEQUENTIAL STAGES)
+       ===================================================================== */
+    .stage-bar {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 739px) {
+      .stage-bar {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .stage-tab {
+      font-family: 'Press Start 2P', monospace;
+      font-size: 8.5px;
+      padding: 8px 6px;
+      background: var(--panel-dark);
+      color: #9ba5cc;
+      border: 3px solid var(--border-ink);
+      box-shadow: 3px 3px 0px var(--border-ink);
+      cursor: pointer;
+      text-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: transform 0.06s ease, background-color 0.1s ease;
+    }
+
+    .stage-tab:hover:not(.locked) {
+      background: #2c3563;
+      color: #ffffff;
+    }
+
+    .stage-tab.active {
+      background: var(--gold);
+      color: var(--ink-dark);
+      transform: translate(-1px, -1px);
+      box-shadow: 4px 4px 0px var(--border-ink);
+    }
+
+    .stage-tab.cleared:not(.active) {
+      background: var(--emerald-dark);
+      color: #ffffff;
+    }
+
+    .stage-tab.locked {
+      opacity: 0.58;
+      cursor: not-allowed;
+      background: #161a30;
+    }
+
+    /* =====================================================================
+       5. DUAL-COLUMN GAME ARENA (SIDE-BY-SIDE 1.45fr 1fr)
+       ===================================================================== */
+    .arena-grid {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 14px;
+      flex: 1;
+      min-height: 0;
+    }
+
+    @media (max-width: 739px) {
+      .arena-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .column-panel {
+      background: var(--panel-dark);
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      padding: 8px;
+      gap: 8px;
+    }
+
+    .col-header {
+      background: var(--panel-header);
+      border: 3px solid var(--border-ink);
+      padding: 7px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+
+    .col-title {
+      font-family: 'Press Start 2P', monospace;
+      font-size: 9.5px;
+      color: var(--gold);
+      letter-spacing: 0.4px;
+    }
+
+    .col-hotkey {
+      font-family: 'Press Start 2P', monospace;
+      font-size: 8px;
+      color: #8b96bf;
+      background: #1a1f3d;
+      padding: 3px 5px;
+      border: 2px solid var(--border-ink);
+    }
+
+    .cards-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+      min-height: 0;
+    }
+
+    /* =====================================================================
+       6. PARCHMENT QUIZ CARDS & INTERACTION STATES
+       ===================================================================== */
+    .quiz-card {
+      flex: 1;
+      min-height: 54px;
+      background-color: var(--parchment);
+      color: var(--ink-dark);
+      border: 3px solid var(--border-ink);
+      box-shadow: 4px 4px 0px var(--border-ink);
+      padding: 6px 11px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      text-align: left;
+      position: relative;
+      transition: transform 0.07s ease, background-color 0.1s ease, color 0.1s ease;
+    }
+
+    .quiz-card:hover:not(.matched):not(.selected) {
+      background-color: var(--parchment-hover);
+      transform: translate(-1px, -1px);
+      box-shadow: 5px 5px 0px var(--border-ink);
+    }
+
+    .quiz-card:active:not(.matched) {
+      transform: translate(2px, 2px);
+      box-shadow: 2px 2px 0px var(--border-ink);
+    }
+
+    .card-key {
+      font-family: 'Press Start 2P', monospace;
+      font-size: 8.5px;
+      background: var(--ink-dark);
+      color: var(--gold);
+      padding: 5px 6px;
+      border: 2px solid var(--border-ink);
+      flex-shrink: 0;
+      min-width: 28px;
+      text-align: center;
+    }
+
+    .card-body {
+      font-family: 'VT323', monospace;
+      font-size: 21px;
+      line-height: 1.15;
+      color: inherit;
+      flex: 1;
+    }
+
+    .blank-slot {
+      display: inline-block;
+      background: #e3ddc1;
+      border-bottom: 3px solid var(--ink-dark);
+      padding: 0 5px;
+      font-weight: bold;
+      color: var(--cobalt-dark);
+    }
+
+    .verb-main {
+      font-size: 22px;
+      font-weight: bold;
+      display: block;
+      line-height: 1.05;
+    }
+
+    .tense-tag {
+      font-family: 'Press Start 2P', monospace;
+      font-size: 8px;
+      display: inline-block;
+      margin-top: 3px;
+      padding: 2px 5px;
+      background: rgba(26, 28, 44, 0.12);
+      color: var(--ink-muted);
+    }
+
+    /* State: Selected (Cobalt Blue) */
+    .quiz-card.selected {
+      background-color: var(--cobalt);
+      color: #ffffff;
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0px var(--border-ink);
+    }
+
+    .quiz-card.selected .card-key {
+      background: var(--gold);
+      color: var(--ink-dark);
+    }
+
+    .quiz-card.selected .blank-slot {
+      background: var(--cobalt-dark);
+      color: var(--gold);
+      border-bottom-color: var(--gold);
+    }
+
+    .quiz-card.selected .tense-tag {
+      background: var(--cobalt-dark);
+      color: var(--gold);
+    }
+
+    /* State: Matched (Emerald Pixel-Green) */
+    .quiz-card.matched {
+      background-color: var(--emerald);
+      color: #ffffff;
+      cursor: default;
+      box-shadow: 3px 3px 0px var(--border-ink);
+    }
+
+    .quiz-card.matched .card-key {
+      background: var(--emerald-dark);
+      color: #ffffff;
+    }
+
+    .quiz-card.matched .blank-slot {
+      background: var(--emerald-dark);
+      color: var(--gold);
+      border-bottom-color: #ffffff;
+    }
+
+    .quiz-card.matched .time-clue {
+      background: var(--gold);
+      color: var(--ink-dark);
+      padding: 0 4px;
+      font-weight: bold;
+    }
+
+    .quiz-card.matched .tense-tag {
+      background: var(--emerald-dark);
+      color: #ffffff;
+    }
+
+    /* State: Mismatch (Crimson Shake) */
+    .quiz-card.mismatch {
+      background-color: var(--crimson);
+      color: #ffffff;
+      animation: pixelShake 0.34s steps(2, end);
+    }
+
+    .quiz-card.mismatch .card-key {
+      background: var(--crimson-dark);
+      color: var(--gold);
+    }
+
+    .quiz-card.mismatch .blank-slot,
+    .quiz-card.mismatch .tense-tag {
+      background: var(--crimson-dark);
+      color: #ffffff;
+      border-bottom-color: #ffffff;
+    }
+
+    @keyframes pixelShake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-6px); }
+      40% { transform: translateX(6px); }
+      60% { transform: translateX(-4px); }
+      80% { transform: translateX(4px); }
+    }
+
+    /* =====================================================================
+       7. COMPACT RPG DIALOGUE FEEDBACK BOX
+       ===================================================================== */
+    .rpg-dialogue {
+      background: var(--panel-header);
+      border: 4px solid var(--border-ink);
+      box-shadow: 4px 4px 0px var(--border-ink);
+      outline: 3px solid var(--cobalt);
+      outline-offset: -7px;
+      padding: 11px 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-height: 96px;
+      flex-shrink: 0;
+    }
+
+    .rpg-dialogue.state-match {
+      outline-color: var(--emerald);
+    }
+
+    .rpg-dialogue.state-mismatch {
+      outline-color: var(--crimson);
+    }
+
+    .rpg-dialogue.state-clear {
+      outline-color: var(--gold);
+    }
+
+    .mentor-portrait {
+      width: 58px;
+      height: 58px;
+      background: #1f2647;
+      border: 3px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .dialogue-content {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .dialogue-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .status-badge {
+      font-family: 'Press Start 2P', monospace;
+      font-size: 9px;
+      padding: 4px 7px;
+      background: var(--cobalt);
+      color: #ffffff;
+      border: 2px solid var(--border-ink);
+    }
+
+    .status-badge.match {
+      background: var(--emerald);
+      color: #ffffff;
+    }
+
+    .status-badge.mismatch {
+      background: var(--crimson);
+      color: #ffffff;
+    }
+
+    .status-badge.clear {
+      background: var(--gold);
+      color: var(--ink-dark);
+    }
+
+    .stem-indicator {
+      font-family: 'Press Start 2P', monospace;
+      font-size: 8px;
+      color: #9ba5cc;
+    }
+
+    .dialogue-text {
+      font-family: 'VT323', monospace;
+      font-size: 21px;
+      line-height: 1.2;
+      color: var(--cream-text);
+    }
+
+    .dialogue-action {
+      flex-shrink: 0;
+    }
+
+    .rpg-next-btn {
+      font-family: 'Press Start 2P', monospace;
+      font-size: 9.5px;
+      padding: 11px 13px;
+      background: var(--gold);
+      color: var(--ink-dark);
+      border: 3px solid var(--border-ink);
+      box-shadow: 3px 3px 0px var(--border-ink);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      animation: pulseGold 1.1s infinite steps(2, end);
+    }
+
+    .rpg-next-btn:hover {
+      background: #ffe09e;
+    }
+
+    .rpg-next-btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0px var(--border-ink);
+    }
+
+    @keyframes pulseGold {
+      0%, 100% { filter: brightness(1); }
+      50% { filter: brightness(1.12); }
+    }
+
+    /* =====================================================================
+       8. IN-GAME PIXEL MODALS (16-TENSES DEX & GRAND VICTORY)
+       ===================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(9, 10, 20, 0.86);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-window {
+      width: 100%;
+      max-width: 860px;
+      background: var(--panel-dark);
+      border: 4px solid var(--border-ink);
+      box-shadow: 6px 6px 0px var(--border-ink);
+      outline: 3px solid var(--gold);
+      outline-offset: -7px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+
+    .modal-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 3px solid var(--border-ink);
+      padding-bottom: 8px;
+    }
+
+    .modal-title {
+      font-family: 'Press Start 2P', monospace;
+      font-size: 12px;
+      color: var(--gold);
+    }
+
+    .dex-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    @media (max-width: 739px) {
+      .dex-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .dex-item {
+      background: #14182e;
+      border: 3px solid var(--border-ink);
+      padding: 7px 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .dex-item.unlocked {
+      background: var(--parchment);
+      color: var(--ink-dark);
+    }
+
+    .dex-name {
+      font-family: 'Press Start 2P', monospace;
+      font-size: 7.5px;
+      line-height: 1.35;
+      color: #6c769e;
+    }
+
+    .dex-item.unlocked .dex-name {
+      color: var(--emerald-dark);
+    }
+
+    .dex-formula {
+      font-family: 'VT323', monospace;
+      font-size: 18px;
+      color: #8c96bd;
+    }
+
+    .dex-item.unlocked .dex-formula {
+      color: var(--ink-dark);
+      font-weight: bold;
+    }
+
+    .victory-banner {
+      text-align: center;
+      padding: 10px;
+      background: var(--panel-header);
+      border: 3px solid var(--border-ink);
+    }
+
+    .victory-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .v-stat-box {
+      background: var(--parchment);
+      color: var(--ink-dark);
+      border: 3px solid var(--border-ink);
+      padding: 8px;
+      text-align: center;
+    }
+
+    .v-stat-label {
+      font-family: 'Press Start 2P', monospace;
+      font-size: 8px;
+      color: var(--ink-muted);
+    }
+
+    .v-stat-val {
+      font-family: 'Press Start 2P', monospace;
+      font-size: 14px;
+      color: var(--cobalt-dark);
+      margin-top: 5px;
+    }
+
+    .gameover-window {
+      max-width: 520px;
+      outline-color: var(--crimson);
+    }
+
+    .gameover-icon-box {
+      width: 68px;
+      height: 68px;
+      margin: 0 auto 10px auto;
+      background: #241628;
+      border: 3px solid var(--crimson);
+      box-shadow: 3px 3px 0px var(--border-ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .gameover-instruction {
+      font-family: 'VT323', monospace;
+      font-size: 22px;
+      line-height: 1.25;
+      color: var(--cream-text);
+      margin-top: 8px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =====================================================================
+       MAIN SINGLE-SCREEN GAME CONTAINER (NO SCROLL, NO FOOTER)
+       ===================================================================== -->
+  <div class="game-wrapper">
+
+    <!-- 1. TOP ARCADE HEADER & HUD -->
+    <header class="top-hud pixel-box">
+      <div class="brand-block">
+        <div class="brand-icon" aria-hidden="true">
+          <!-- Crisp 8-Bit Pixel Trophy SVG -->
+          <svg width="22" height="22" viewBox="0 0 16 16" shape-rendering="crispEdges">
+            <rect x="3" y="2" width="10" height="2" fill="#1a1c2c"/>
+            <rect x="2" y="3" width="2" height="4" fill="#1a1c2c"/>
+            <rect x="12" y="3" width="2" height="4" fill="#1a1c2c"/>
+            <rect x="4" y="4" width="8" height="4" fill="#b13e53"/>
+            <rect x="5" y="8" width="6" height="2" fill="#1a1c2c"/>
+            <rect x="7" y="10" width="2" height="3" fill="#1a1c2c"/>
+            <rect x="4" y="13" width="8" height="2" fill="#1a1c2c"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand-title">TENSE MASTER: 16 TENSES MATCH</h1>
+          <div class="brand-sub">ARCADE GRAMMAR QUEST • CEK AKHIR KALIMAT</div>
+        </div>
+      </div>
+
+      <div class="hud-stats">
+        <div class="hud-chip" title="Stage Saat Ini">
+          <span>STAGE</span>
+          <span class="val-gold" id="hud-stage">1/5</span>
+        </div>
+
+        <button type="button" class="hud-chip clickable-dex" id="btn-open-dex" title="Lihat Koleksi 16 Tenses">
+          <span>TENSES</span>
+          <span class="val-green" id="hud-mastered">0/16</span>
+        </button>
+
+        <div class="hud-chip" title="Total Skor">
+          <span>SKOR</span>
+          <span class="val-gold" id="hud-score">0000</span>
+        </div>
+
+        <div class="hud-chip" title="Nyawa Stage Ini">
+          <span>HP</span>
+          <span class="hearts-wrap" id="hud-hearts">
+            <span class="heart-icon">♥</span>
+            <span class="heart-icon">♥</span>
+            <span class="heart-icon">♥</span>
+          </span>
+        </div>
+
+        <button type="button" class="hud-btn" id="btn-shuffle" title="Acak Ulang Kartu Stage Ini">ACAK</button>
+        <button type="button" class="hud-btn" id="btn-bgm" title="Nyalakan / Matikan Backsound Retro">BGM: ON</button>
+        <button type="button" class="hud-btn" id="btn-sfx" title="Nyalakan / Matikan Suara Efek 8-Bit">SFX: ON</button>
+      </div>
+    </header>
+
+    <!-- 2. STAGE SELECTOR TABS (5 STAGES) -->
+    <nav class="stage-bar" id="stage-bar" aria-label="Pilihan Stage">
+      <!-- Populated dynamically by JS -->
+    </nav>
+
+    <!-- 3. SIDE-BY-SIDE DUAL-COLUMN QUIZ ARENA -->
+    <main class="arena-grid">
+      <!-- COLUMN 1: CONTEXT -->
+      <section class="column-panel pixel-box" aria-labelledby="col1-heading">
+        <div class="col-header">
+          <h2 class="col-title" id="col1-heading">1. CONTEXT — CEK AKHIR KALIMAT</h2>
+          <span class="col-hotkey">[1-4]</span>
+        </div>
+        <div class="cards-stack" id="left-cards">
+          <!-- 4 Context Cards rendered here -->
+        </div>
+      </section>
+
+      <!-- COLUMN 2: VERB & TENSE -->
+      <section class="column-panel pixel-box" aria-labelledby="col2-heading">
+        <div class="col-header">
+          <h2 class="col-title" id="col2-heading">2. VERB &amp; TENSE</h2>
+          <span class="col-hotkey">[Q-R]</span>
+        </div>
+        <div class="cards-stack" id="right-cards">
+          <!-- 4 Verb & Tense Cards rendered here -->
+        </div>
+      </section>
+    </main>
+
+    <!-- 4. COMPACT RPG DIALOGUE FEEDBACK BOX -->
+    <section class="rpg-dialogue" id="rpg-dialogue" aria-live="polite">
+      <div class="mentor-portrait" aria-hidden="true">
+        <!-- Crisp 8-Bit Pixel Mentor Sprite SVG -->
+        <svg width="44" height="44" viewBox="0 0 16 16" shape-rendering="crispEdges">
+          <!-- Wizard / Professor Hat -->
+          <rect x="7" y="1" width="2" height="2" fill="#ffcd75"/>
+          <rect x="5" y="3" width="6" height="2" fill="#3b5dc9"/>
+          <rect x="3" y="5" width="10" height="2" fill="#3b5dc9"/>
+          <rect x="2" y="6" width="12" height="1" fill="#ffcd75"/>
+          <!-- Face -->
+          <rect x="4" y="7" width="8" height="5" fill="#ffccaa"/>
+          <!-- Glasses & Eyes -->
+          <rect x="5" y="8" width="2" height="2" fill="#1a1c2c"/>
+          <rect x="9" y="8" width="2" height="2" fill="#1a1c2c"/>
+          <rect x="7" y="8" width="2" height="1" fill="#1a1c2c"/>
+          <!-- Beard / Collar -->
+          <rect x="5" y="11" width="6" height="2" fill="#f4f1de"/>
+          <rect x="3" y="13" width="10" height="3" fill="#38b764"/>
+        </svg>
+      </div>
+
+      <div class="dialogue-content">
+        <div class="dialogue-header">
+          <span class="status-badge" id="dialogue-badge">MISI STAGE 1</span>
+          <span class="stem-indicator" id="dialogue-stem">POLA: Bima ___ the web app ...</span>
+        </div>
+        <p class="dialogue-text" id="dialogue-text">
+          Pilih satu kartu konteks di kiri, lalu jodohkan dengan Verb &amp; Tense yang tepat di kanan! Perhatikan keterangan waktu di akhir kalimat.
+        </p>
+      </div>
+
+      <div class="dialogue-action" id="dialogue-action">
+        <!-- Contextual action button appears on Stage Clear or Game Over -->
+      </div>
+    </section>
+
+  </div>
+
+  <!-- =====================================================================
+       IN-GAME MODAL 1: 16-TENSES DEX (COLLECTION TRACKER)
+       ===================================================================== -->
+  <div class="modal-backdrop" id="dex-modal" role="dialog" aria-modal="true" aria-labelledby="dex-modal-title">
+    <div class="modal-window">
+      <div class="modal-top">
+        <h2 class="modal-title" id="dex-modal-title">KOLEKSI 16 ENGLISH TENSES</h2>
+        <button type="button" class="hud-btn" id="btn-close-dex">TUTUP [ESC]</button>
+      </div>
+      <div class="dex-grid" id="dex-grid">
+        <!-- 16 Tenses populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       IN-GAME MODAL 2: GRAND VICTORY SCREEN (STAGE 5 CLEAR)
+       ===================================================================== -->
+  <div class="modal-backdrop" id="victory-modal" role="dialog" aria-modal="true" aria-labelledby="victory-modal-title">
+    <div class="modal-window">
+      <div class="modal-top">
+        <h2 class="modal-title" id="victory-modal-title">🏆 GRAND CHAMPION: 16 TENSES!</h2>
+        <button type="button" class="hud-btn" id="btn-close-victory">TUTUP</button>
+      </div>
+      <div class="victory-banner">
+        <div style="font-family: 'Press Start 2P', monospace; font-size: 11px; color: var(--gold); line-height: 1.5;">
+          SELAMAT! SEMUA 5 STAGE &amp; 16 TENSES TELAH DITAKLUKKAN!
+        </div>
+        <div class="victory-stats">
+          <div class="v-stat-box">
+            <div class="v-stat-label">SKOR AKHIR</div>
+            <div class="v-stat-val" id="vic-score">0000</div>
+          </div>
+          <div class="v-stat-box">
+            <div class="v-stat-label">TENSES DIKUASAI</div>
+            <div class="v-stat-val" id="vic-tenses">16/16</div>
+          </div>
+          <div class="v-stat-box">
+            <div class="v-stat-label">PERINGKAT</div>
+            <div class="v-stat-val" id="vic-rank">RANK S</div>
+          </div>
+        </div>
+      </div>
+      <div style="display: flex; justify-content: center; gap: 10px;">
+        <button type="button" class="rpg-next-btn" id="btn-restart-all">MAIN ULANG DARI STAGE 1 ▶</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       IN-GAME MODAL 3: GAME OVER / RETRY POP-UP (3X SALAH)
+       ===================================================================== -->
+  <div class="modal-backdrop" id="gameover-modal" role="dialog" aria-modal="true" aria-labelledby="gameover-modal-title">
+    <div class="modal-window gameover-window">
+      <div class="modal-top">
+        <h2 class="modal-title" id="gameover-modal-title" style="color: #ff6b81;">NYAWA HABIS (3X SALAH)</h2>
+      </div>
+      <div class="victory-banner">
+        <!-- Ikon Piksel Hati Retak Statis (Tanpa Panah Berputar) -->
+        <div class="gameover-icon-box" aria-hidden="true">
+          <svg width="42" height="42" viewBox="0 0 16 16" shape-rendering="crispEdges">
+            <rect x="2" y="3" width="4" height="2" fill="#ff4d6d"/>
+            <rect x="10" y="3" width="4" height="2" fill="#ff4d6d"/>
+            <rect x="1" y="5" width="6" height="3" fill="#ff4d6d"/>
+            <rect x="9" y="5" width="6" height="3" fill="#ff4d6d"/>
+            <rect x="2" y="8" width="5" height="2" fill="#b13e53"/>
+            <rect x="9" y="8" width="5" height="2" fill="#b13e53"/>
+            <rect x="4" y="10" width="3" height="2" fill="#b13e53"/>
+            <rect x="9" y="10" width="3" height="2" fill="#b13e53"/>
+            <rect x="6" y="12" width="1" height="2" fill="#b13e53"/>
+            <rect x="9" y="12" width="1" height="2" fill="#b13e53"/>
+          </svg>
+        </div>
+        <div id="gameover-stage-label" style="font-family: 'Press Start 2P', monospace; font-size: 10px; color: var(--gold); line-height: 1.5;">
+          STAGE 1: PRESENT GAGAL
+        </div>
+        <p class="gameover-instruction">
+          Kamu sudah 3 kali salah mencocokkan kartu. Cek kembali penanda waktu di akhir kalimat, lalu tekan tombol di bawah untuk mengulang stage ini!
+        </p>
+      </div>
+      <div style="display: flex; justify-content: center;">
+        <button type="button" class="rpg-next-btn" id="btn-modal-retry">
+          <!-- Ikon Piksel Play / Restart Statis -->
+          <svg width="14" height="14" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true">
+            <rect x="2" y="1" width="2" height="10" fill="#1a1c2c"/>
+            <rect x="4" y="2" width="2" height="8" fill="#1a1c2c"/>
+            <rect x="6" y="3" width="2" height="6" fill="#1a1c2c"/>
+            <rect x="8" y="4" width="2" height="4" fill="#1a1c2c"/>
+            <rect x="10" y="5" width="1" height="2" fill="#1a1c2c"/>
+          </svg>
+          <span>ULANGI STAGE</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =======================================================================
+       1. RETRO 8-BIT WEB AUDIO API SOUND & MARIO-INSPIRED BGM ENGINE
+       ======================================================================= */
+    const SoundEngine = (() => {
+      let ctx = null;
+      let sfxEnabled = true;
+      let bgmEnabled = true;
+      let bgmPlaying = false;
+      let bgmTimerId = null;
+      let currentStep = 0;
+      let nextNoteTime = 0;
+      let bgmDuckUntil = 0;
+      const activeBgmNodes = new Set();
+
+      // Frekuensi nada (Hz) untuk aransemen chiptune 8-bit orisinal yang ceria
+      const N = {
+        E2: 82.41, F2: 87.31, G2: 98.00, A2: 110.00, B2: 123.47,
+        C3: 130.81, D3: 146.83, E3: 164.81, F3: 174.61, Fs3: 185.00, G3: 196.00, Gs3: 207.65, A3: 220.00, B3: 246.94,
+        C4: 261.63, D4: 293.66, E4: 329.63, F4: 349.23, Fs4: 369.99, G4: 392.00, Gs4: 415.30, A4: 440.00, Bb4: 466.16, B4: 493.88,
+        C5: 523.25, D5: 587.33, Ds5: 622.25, E5: 659.25, F5: 698.46, Fs5: 739.99, G5: 783.99, A5: 880.00, C6: 1046.50
+      };
+
+      // Pola melodi orisinal 64 langkah (grid 16th-note, ~130 BPM ceria & bouncy)
+      const STEP_DUR = 0.115;
+      const LEAD_PATTERN = [
+        // Bar 1 (C Major): Lompatan arpeggio ceria & staccato ringan
+        [N.G4, 0.8], [N.C5, 0.8], null, [N.E5, 0.9],
+        null, [N.D5, 0.8], [N.C5, 1.0], null,
+        [N.A4, 0.9], null, [N.C5, 0.8], [N.D5, 0.8],
+        [N.E5, 1.4], null, [N.G5, 1.1], null,
+
+        // Bar 2 (F Major -> G Major): Frasa jawab yang lincah & hangat
+        [N.F5, 0.9], [N.E5, 0.8], [N.D5, 0.8], [N.C5, 0.9],
+        null, [N.A4, 0.8], [N.C5, 1.1], null,
+        [N.D5, 0.9], null, [N.B4, 0.8], [N.G4, 0.8],
+        [N.D5, 1.3], null, [N.E5, 1.0], null,
+
+        // Bar 3 (A Minor -> D Minor -> G): Alur petualangan yang semangat
+        [N.E5, 0.8], [N.C5, 0.8], [N.A4, 0.8], [N.C5, 0.9],
+        null, [N.E5, 0.8], [N.G5, 1.1], null,
+        [N.F5, 0.9], null, [N.D5, 0.8], [N.B4, 0.8],
+        [N.C5, 1.0], [N.D5, 0.9], [N.E5, 1.1], null,
+
+        // Bar 4 (C -> G7 -> C): Kadens penutup ceria sebelum loop ulang
+        [N.G5, 0.9], [N.E5, 0.8], [N.C5, 0.8], [N.D5, 0.9],
+        null, [N.E5, 0.8], [N.D5, 0.9], [N.B4, 0.8],
+        [N.C5, 1.1], null, [N.G4, 0.8], [N.A4, 0.8],
+        [N.C5, 1.6], null, null, null
+      ];
+
+      // Pola bass triangle-wave NES (walking bass & arpeggio bouncy)
+      const BASS_PATTERN = [
+        // Bar 1: Root-fifth dengan langkah naik ke F
+        [N.C3, 0.9], null, [N.G2, 0.8], null,
+        [N.C3, 0.9], null, [N.E3, 0.8], null,
+        [N.F3, 0.9], null, [N.C3, 0.8], null,
+        [N.C3, 0.9], [N.D3, 0.8], [N.E3, 0.9], null,
+
+        // Bar 2: Arpeggio naik F Major lalu turun di G Major
+        [N.F3, 0.9], null, [N.A3, 0.8], null,
+        [N.C4, 0.9], null, [N.A3, 0.8], null,
+        [N.G3, 0.9], null, [N.B3, 0.8], null,
+        [N.D4, 0.9], [N.C4, 0.8], [N.B3, 0.9], null,
+
+        // Bar 3: Walking octave-bounce di A Minor & D Minor
+        [N.A2, 0.9], null, [N.E3, 0.8], null,
+        [N.A3, 0.9], null, [N.G3, 0.8], null,
+        [N.D3, 0.9], null, [N.F3, 0.8], [N.G3, 0.8],
+        [N.A3, 0.9], null, [N.G3, 0.9], null,
+
+        // Bar 4: Turnaround ceria C - G - C
+        [N.C3, 0.9], null, [N.G3, 0.8], null,
+        [N.G2, 0.9], null, [N.D3, 0.8], [N.G3, 0.8],
+        [N.C3, 1.0], null, [N.G2, 0.8], [N.B2, 0.8],
+        [N.C3, 1.5], null, [N.G2, 0.9], null
+      ];
+
+      function ensureCtx() {
+        if (!ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) ctx = new AudioCtx();
+        }
+        if (ctx && ctx.state === 'suspended') {
+          ctx.resume().catch(() => {});
+        }
+        return ctx;
+      }
+
+      function scheduleBgmNote(freq, waveType, startTime, dur, peakGain) {
+        const audio = ensureCtx();
+        if (!audio) return;
+
+        const osc = audio.createOscillator();
+        const gain = audio.createGain();
+        const duckFactor = startTime < bgmDuckUntil ? 0.25 : 1.0;
+        const finalGain = peakGain * duckFactor;
+
+        osc.type = waveType;
+        osc.frequency.setValueAtTime(freq, startTime);
+
+        gain.gain.setValueAtTime(0.0001, startTime);
+        gain.gain.linearRampToValueAtTime(finalGain, startTime + 0.008);
+        gain.gain.exponentialRampToValueAtTime(0.0001, startTime + dur);
+
+        osc.connect(gain);
+        gain.connect(audio.destination);
+
+        activeBgmNodes.add(osc);
+        osc.onended = () => activeBgmNodes.delete(osc);
+
+        osc.start(startTime);
+        osc.stop(startTime + dur + 0.01);
+      }
+
+      function bgmScheduler() {
+        if (!bgmEnabled || !bgmPlaying) return;
+        const audio = ensureCtx();
+        if (!audio) return;
+
+        while (nextNoteTime < audio.currentTime + 0.14) {
+          const idx = currentStep % LEAD_PATTERN.length;
+          const leadNote = LEAD_PATTERN[idx];
+          const bassNote = BASS_PATTERN[idx];
+
+          if (leadNote) {
+            scheduleBgmNote(leadNote[0], 'square', nextNoteTime, STEP_DUR * leadNote[1], 0.036);
+          }
+          if (bassNote) {
+            scheduleBgmNote(bassNote[0], 'triangle', nextNoteTime, STEP_DUR * bassNote[1], 0.055);
+          }
+
+          nextNoteTime += STEP_DUR;
+          currentStep = (currentStep + 1) % LEAD_PATTERN.length;
+        }
+      }
+
+      function startBgm() {
+        if (!bgmEnabled) return;
+        const audio = ensureCtx();
+        if (!audio) return;
+        if (audio.state === 'suspended') {
+          audio.resume().catch(() => {});
+        }
+        if (bgmPlaying) return;
+
+        bgmPlaying = true;
+        nextNoteTime = audio.currentTime + 0.04;
+        bgmTimerId = window.setInterval(bgmScheduler, 25);
+      }
+
+      function stopBgm() {
+        bgmPlaying = false;
+        if (bgmTimerId !== null) {
+          clearInterval(bgmTimerId);
+          bgmTimerId = null;
+        }
+        activeBgmNodes.forEach((osc) => {
+          try {
+            osc.stop();
+          } catch (_) {}
+        });
+        activeBgmNodes.clear();
+      }
+
+      function playTone(freq, type, duration, delay = 0, gainVal = 0.11, slideTo = null) {
+        if (!sfxEnabled) return;
+        const audio = ensureCtx();
+        if (!audio) return;
+
+        const now = audio.currentTime + delay;
+        const osc = audio.createOscillator();
+        const gain = audio.createGain();
+
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, now);
+        if (slideTo) {
+          osc.frequency.exponentialRampToValueAtTime(slideTo, now + duration);
+        }
+
+        gain.gain.setValueAtTime(gainVal, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+
+        osc.connect(gain);
+        gain.connect(audio.destination);
+
+        osc.start(now);
+        osc.stop(now + duration);
+      }
+
+      return {
+        unlockAndStartBgm() {
+          if (bgmEnabled && !bgmPlaying) {
+            startBgm();
+          }
+        },
+        isEnabled() {
+          return sfxEnabled;
+        },
+        isBgmEnabled() {
+          return bgmEnabled;
+        },
+        toggle() {
+          sfxEnabled = !sfxEnabled;
+          if (sfxEnabled) this.playClick();
+          return sfxEnabled;
+        },
+        toggleBgm() {
+          bgmEnabled = !bgmEnabled;
+          if (bgmEnabled) {
+            startBgm();
+          } else {
+            stopBgm();
+          }
+          return bgmEnabled;
+        },
+        playClick() {
+          playTone(560, 'square', 0.055, 0, 0.09, 760);
+        },
+        playDeselect() {
+          playTone(440, 'triangle', 0.05, 0, 0.08, 320);
+        },
+        playMatch() {
+          // Iconic 8-bit coin chime (B5 -> E6)
+          playTone(987.77, 'square', 0.075, 0, 0.11);
+          playTone(1318.51, 'square', 0.22, 0.075, 0.11);
+        },
+        playMismatch() {
+          // Low retro error buzz
+          playTone(165, 'sawtooth', 0.14, 0, 0.13, 125);
+          playTone(130, 'sawtooth', 0.18, 0.11, 0.13, 98);
+        },
+        playStageClear() {
+          const audio = ensureCtx();
+          if (audio) bgmDuckUntil = audio.currentTime + 0.85;
+          // Upbeat 8-bit victory arpeggio (C5 - E5 - G5 - C6)
+          playTone(523.25, 'square', 0.09, 0.00, 0.11);
+          playTone(659.25, 'square', 0.09, 0.09, 0.11);
+          playTone(783.99, 'square', 0.09, 0.18, 0.11);
+          playTone(1046.50, 'square', 0.30, 0.27, 0.12);
+        },
+        playGameOver() {
+          const audio = ensureCtx();
+          if (audio) bgmDuckUntil = audio.currentTime + 0.9;
+          // Classic descending 4-note retro fail
+          playTone(329.63, 'triangle', 0.14, 0.00, 0.13);
+          playTone(311.13, 'triangle', 0.14, 0.14, 0.13);
+          playTone(293.66, 'triangle', 0.14, 0.28, 0.13);
+          playTone(261.63, 'sawtooth', 0.32, 0.42, 0.11);
+        }
+      };
+    })();
+
+    /* =======================================================================
+       2. CURRICULUM DATA: ALL 16 ENGLISH TENSES & 5 SEQUENTIAL STAGES
+       ======================================================================= */
+    const ALL_16_TENSES = [
+      { id: 'Simple Present', group: 'PRESENT', formula: 'S + V1(s/es)' },
+      { id: 'Present Continuous', group: 'PRESENT', formula: 'S + am/is/are + V-ing' },
+      { id: 'Present Perfect', group: 'PRESENT', formula: 'S + have/has + V3' },
+      { id: 'Present Perfect Continuous', group: 'PRESENT', formula: 'S + have/has been + V-ing' },
+
+      { id: 'Simple Past', group: 'PAST', formula: 'S + V2' },
+      { id: 'Past Continuous', group: 'PAST', formula: 'S + was/were + V-ing' },
+      { id: 'Past Perfect', group: 'PAST', formula: 'S + had + V3' },
+      { id: 'Past Perfect Continuous', group: 'PAST', formula: 'S + had been + V-ing' },
+
+      { id: 'Simple Future', group: 'FUTURE', formula: 'S + will + V1' },
+      { id: 'Future Continuous', group: 'FUTURE', formula: 'S + will be + V-ing' },
+      { id: 'Future Perfect', group: 'FUTURE', formula: 'S + will have + V3' },
+      { id: 'Future Perfect Continuous', group: 'FUTURE', formula: 'S + will have been + V-ing' },
+
+      { id: 'Simple Past Future', group: 'PAST FUTURE', formula: 'S + would + V1' },
+      { id: 'Past Future Continuous', group: 'PAST FUTURE', formula: 'S + would be + V-ing' },
+      { id: 'Past Future Perfect', group: 'PAST FUTURE', formula: 'S + would have + V3' },
+      { id: 'Past Future Perfect Continuous', group: 'PAST FUTURE', formula: 'S + would have been + V-ing' }
+    ];
+
+    const STAGES = [
+      {
+        id: 1,
+        shortTitle: '1. PRESENT',
+        fullTitle: 'STAGE 1: PRESENT (4 TENSES)',
+        stemLabel: 'Bima ___ the web app ...',
+        pairs: [
+          {
+            pairId: 's1_1',
+            prefix: 'Bima',
+            blank: '___',
+            solvedVerb: 'debugs',
+            objectPart: 'the web app',
+            ending: 'every morning.',
+            verbDisplay: 'debugs',
+            tenseName: 'Simple Present',
+            explanation: "Kebiasaan rutin ('every morning') wajib memakai Simple Present (V1 + s)."
+          },
+          {
+            pairId: 's1_2',
+            prefix: 'Bima',
+            blank: '___',
+            solvedVerb: 'is debugging',
+            objectPart: 'the web app',
+            ending: 'right now.',
+            verbDisplay: 'is debugging',
+            tenseName: 'Present Continuous',
+            explanation: "Sedang berlangsung detik ini ('right now') memakai Present Continuous (is + V-ing)."
+          },
+          {
+            pairId: 's1_3',
+            prefix: 'Bima',
+            blank: '___',
+            solvedVerb: 'has debugged',
+            objectPart: 'the web app',
+            ending: 'three times so far.',
+            verbDisplay: 'has debugged',
+            tenseName: 'Present Perfect',
+            explanation: "Hasil/pengalaman yang sudah selesai tanpa waktu lampau spesifik ('three times so far') memakai Present Perfect."
+          },
+          {
+            pairId: 's1_4',
+            prefix: 'Bima',
+            blank: '___',
+            solvedVerb: 'has been debugging',
+            objectPart: 'the web app',
+            ending: 'since 8 AM.',
+            verbDisplay: 'has been debugging',
+            tenseName: 'Present Perfect Continuous',
+            explanation: "Durasi aksi yang dimulai di masa lalu ('since 8 AM') dan masih berjalan hingga kini memakai Present Perfect Continuous."
+          }
+        ]
+      },
+      {
+        id: 2,
+        shortTitle: '2. PAST',
+        fullTitle: 'STAGE 2: PAST (4 TENSES)',
+        stemLabel: 'The team ___ the prototype ...',
+        pairs: [
+          {
+            pairId: 's2_1',
+            prefix: 'The team',
+            blank: '___',
+            solvedVerb: 'tested',
+            objectPart: 'the prototype',
+            ending: 'yesterday afternoon.',
+            verbDisplay: 'tested',
+            tenseName: 'Simple Past',
+            explanation: "Waktu lampau spesifik yang sudah selesai ('yesterday afternoon') memakai Simple Past (V2)."
+          },
+          {
+            pairId: 's2_2',
+            prefix: 'The team',
+            blank: '___',
+            solvedVerb: 'was testing',
+            objectPart: 'the prototype',
+            ending: 'when the power went out.',
+            verbDisplay: 'was testing',
+            tenseName: 'Past Continuous',
+            explanation: "Sedang berlangsung di masa lalu saat peristiwa lain menyela ('when the power went out') memakai Past Continuous."
+          },
+          {
+            pairId: 's2_3',
+            prefix: 'The team',
+            blank: '___',
+            solvedVerb: 'had tested',
+            objectPart: 'the prototype',
+            ending: 'before the lecturer arrived.',
+            verbDisplay: 'had tested',
+            tenseName: 'Past Perfect',
+            explanation: "Sudah lebih dulu selesai sebelum aksi lampau lainnya ('before the lecturer arrived') memakai Past Perfect."
+          },
+          {
+            pairId: 's2_4',
+            prefix: 'The team',
+            blank: '___',
+            solvedVerb: 'had been testing',
+            objectPart: 'the prototype',
+            ending: 'for three hours before it crashed.',
+            verbDisplay: 'had been testing',
+            tenseName: 'Past Perfect Continuous',
+            explanation: "Durasi aksi lampau sebelum kejadian lain terjadi ('for three hours before it crashed') memakai Past Perfect Continuous."
+          }
+        ]
+      },
+      {
+        id: 3,
+        shortTitle: '3. FUTURE',
+        fullTitle: 'STAGE 3: FUTURE (4 TENSES)',
+        stemLabel: 'She ___ the final slides ...',
+        pairs: [
+          {
+            pairId: 's3_1',
+            prefix: 'She',
+            blank: '___',
+            solvedVerb: 'will present',
+            objectPart: 'the final slides',
+            ending: 'tomorrow morning.',
+            verbDisplay: 'will present',
+            tenseName: 'Simple Future',
+            explanation: "Rencana masa depan umum ('tomorrow morning') memakai Simple Future (will + V1)."
+          },
+          {
+            pairId: 's3_2',
+            prefix: 'She',
+            blank: '___',
+            solvedVerb: 'will be presenting',
+            objectPart: 'the final slides',
+            ending: 'at 10 AM sharp tomorrow.',
+            verbDisplay: 'will be presenting',
+            tenseName: 'Future Continuous',
+            explanation: "Akan sedang berlangsung pada jam spesifik di masa depan ('at 10 AM sharp tomorrow') memakai Future Continuous."
+          },
+          {
+            pairId: 's3_3',
+            prefix: 'She',
+            blank: '___',
+            solvedVerb: 'will have presented',
+            objectPart: 'the final slides',
+            ending: 'by tomorrow noon.',
+            verbDisplay: 'will have presented',
+            tenseName: 'Future Perfect',
+            explanation: "Ditargetkan sudah selesai sebelum batas waktu masa depan ('by tomorrow noon') memakai Future Perfect."
+          },
+          {
+            pairId: 's3_4',
+            prefix: 'She',
+            blank: '___',
+            solvedVerb: 'will have been presenting',
+            objectPart: 'the final slides',
+            ending: 'for two hours by 11 AM tomorrow.',
+            verbDisplay: 'will have been presenting',
+            tenseName: 'Future Perfect Continuous',
+            explanation: "Durasi aksi yang akan sudah berjalan hingga titik waktu tertentu di masa depan ('for two hours by 11 AM tomorrow') memakai Future Perfect Continuous."
+          }
+        ]
+      },
+      {
+        id: 4,
+        shortTitle: '4. PAST FUTURE',
+        fullTitle: 'STAGE 4: PAST FUTURE (4 TENSES)',
+        stemLabel: 'Dina ___ the database ...',
+        pairs: [
+          {
+            pairId: 's4_1',
+            prefix: 'Dina',
+            blank: '___',
+            solvedVerb: 'would deploy',
+            objectPart: 'the database',
+            ending: 'the next day, she promised.',
+            verbDisplay: 'would deploy',
+            tenseName: 'Simple Past Future',
+            explanation: "Rencana/janji di masa lalu untuk dilakukan berikutnya ('the next day, she promised') memakai Simple Past Future (would + V1)."
+          },
+          {
+            pairId: 's4_2',
+            prefix: 'Dina',
+            blank: '___',
+            solvedVerb: 'would be deploying',
+            objectPart: 'the database',
+            ending: 'at 9 PM last night, as scheduled.',
+            verbDisplay: 'would be deploying',
+            tenseName: 'Past Future Continuous',
+            explanation: "Aksi yang diprediksi sedang berlangsung pada jam tertentu di masa lalu ('at 9 PM last night, as scheduled') memakai Past Future Continuous."
+          },
+          {
+            pairId: 's4_3',
+            prefix: 'Dina',
+            blank: '___',
+            solvedVerb: 'would have deployed',
+            objectPart: 'the database',
+            ending: 'if the server had not crashed.',
+            verbDisplay: 'would have deployed',
+            tenseName: 'Past Future Perfect',
+            explanation: "Pengandaian masa lalu yang tidak terjadi ('if the server had not crashed') memakai Past Future Perfect (would have + V3)."
+          },
+          {
+            pairId: 's4_4',
+            prefix: 'Dina',
+            blank: '___',
+            solvedVerb: 'would have been deploying',
+            objectPart: 'the database',
+            ending: 'for two hours by midnight yesterday.',
+            verbDisplay: 'would have been deploying',
+            tenseName: 'Past Future Perfect Continuous',
+            explanation: "Durasi aksi pengandaian yang seharusnya sudah berjalan hingga titik waktu lampau ('for two hours by midnight yesterday') memakai Past Future Perfect Continuous."
+          }
+        ]
+      },
+      {
+        id: 5,
+        shortTitle: '5. BOSS MIX',
+        fullTitle: 'STAGE 5: BOSS MIX (ALL PILLARS)',
+        stemLabel: 'Raka ___ the source code ...',
+        pairs: [
+          {
+            pairId: 's5_1',
+            prefix: 'Raka',
+            blank: '___',
+            solvedVerb: 'has been compiling',
+            objectPart: 'the source code',
+            ending: 'since two hours ago.',
+            verbDisplay: 'has been compiling',
+            tenseName: 'Present Perfect Continuous',
+            explanation: "Masih berlangsung dari dua jam lalu sampai sekarang ('since two hours ago') memakai Present Perfect Continuous."
+          },
+          {
+            pairId: 's5_2',
+            prefix: 'Raka',
+            blank: '___',
+            solvedVerb: 'had compiled',
+            objectPart: 'the source code',
+            ending: 'before his laptop shut down.',
+            verbDisplay: 'had compiled',
+            tenseName: 'Past Perfect',
+            explanation: "Sudah lebih dulu selesai sebelum kejadian lampau lain ('before his laptop shut down') memakai Past Perfect."
+          },
+          {
+            pairId: 's5_3',
+            prefix: 'Raka',
+            blank: '___',
+            solvedVerb: 'will have compiled',
+            objectPart: 'the source code',
+            ending: 'by 5 PM tomorrow.',
+            verbDisplay: 'will have compiled',
+            tenseName: 'Future Perfect',
+            explanation: "Target selesai sebelum batas waktu masa depan ('by 5 PM tomorrow') memakai Future Perfect."
+          },
+          {
+            pairId: 's5_4',
+            prefix: 'Raka',
+            blank: '___',
+            solvedVerb: 'would have compiled',
+            objectPart: 'the source code',
+            ending: 'if he had found the library.',
+            verbDisplay: 'would have compiled',
+            tenseName: 'Past Future Perfect',
+            explanation: "Pengandaian lampau yang tidak terwujud ('if he had found the library') memakai Past Future Perfect."
+          }
+        ]
+      }
+    ];
+
+    /* =======================================================================
+       3. GAME STATE & UTILITY FUNCTIONS
+       ======================================================================= */
+    const state = {
+      currentStageIdx: 0,
+      unlockedStageIdx: 0,
+      clearedStages: new Set(),
+      masteredTenses: new Set(),
+      score: 0,
+      combo: 0,
+      mistakesTotal: 0,
+      hearts: 3,
+      leftOrder: [],
+      rightOrder: [],
+      selectedLeftId: null,
+      selectedRightId: null,
+      matchedIds: new Set(),
+      isLockedInput: false,
+      stageFailed: false
+    };
+
+    // Fisher-Yates shuffle returning a new array
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    // Ensure left and right orders don't align row-for-row identically
+    function generateIndependentOrders(pairs) {
+      const left = shuffleArray(pairs);
+      let right = shuffleArray(pairs);
+      let attempts = 0;
+      while (
+        attempts < 10 &&
+        left.every((item, idx) => item.pairId === right[idx].pairId)
+      ) {
+        right = shuffleArray(pairs);
+        attempts++;
+      }
+      return { left, right };
+    }
+
+    /* =======================================================================
+       4. DOM REFERENCES
+       ======================================================================= */
+    const elHudStage = document.getElementById('hud-stage');
+    const elHudMastered = document.getElementById('hud-mastered');
+    const elHudScore = document.getElementById('hud-score');
+    const elHudHearts = document.getElementById('hud-hearts');
+    const elStageBar = document.getElementById('stage-bar');
+    const elLeftCards = document.getElementById('left-cards');
+    const elRightCards = document.getElementById('right-cards');
+    const elRpgDialogue = document.getElementById('rpg-dialogue');
+    const elDialogueBadge = document.getElementById('dialogue-badge');
+    const elDialogueStem = document.getElementById('dialogue-stem');
+    const elDialogueText = document.getElementById('dialogue-text');
+    const elDialogueAction = document.getElementById('dialogue-action');
+    const elBtnShuffle = document.getElementById('btn-shuffle');
+    const elBtnBgm = document.getElementById('btn-bgm');
+    const elBtnSfx = document.getElementById('btn-sfx');
+    const elBtnOpenDex = document.getElementById('btn-open-dex');
+    const elDexModal = document.getElementById('dex-modal');
+    const elDexGrid = document.getElementById('dex-grid');
+    const elBtnCloseDex = document.getElementById('btn-close-dex');
+    const elVictoryModal = document.getElementById('victory-modal');
+    const elBtnCloseVictory = document.getElementById('btn-close-victory');
+    const elBtnRestartAll = document.getElementById('btn-restart-all');
+    const elGameoverModal = document.getElementById('gameover-modal');
+    const elGameoverStageLabel = document.getElementById('gameover-stage-label');
+    const elBtnModalRetry = document.getElementById('btn-modal-retry');
+
+    /* =======================================================================
+       5. RENDERING FUNCTIONS
+       ======================================================================= */
+    function updateHud() {
+      elHudStage.textContent = `${state.currentStageIdx + 1}/${STAGES.length}`;
+      elHudMastered.textContent = `${state.masteredTenses.size}/16`;
+      elHudScore.textContent = String(state.score).padStart(4, '0');
+
+      // Render 3 pixel hearts
+      let heartsHtml = '';
+      for (let i = 0; i < 3; i++) {
+        const lostClass = i >= state.hearts ? ' lost' : '';
+        heartsHtml += `<span class="heart-icon${lostClass}">♥</span>`;
+      }
+      elHudHearts.innerHTML = heartsHtml;
+    }
+
+    function renderStageTabs() {
+      elStageBar.innerHTML = '';
+      STAGES.forEach((stage, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'stage-tab';
+
+        const isUnlocked = idx <= state.unlockedStageIdx;
+        const isActive = idx === state.currentStageIdx;
+        const isCleared = state.clearedStages.has(stage.id);
+
+        if (isActive) btn.classList.add('active');
+        if (isCleared) btn.classList.add('cleared');
+        if (!isUnlocked) btn.classList.add('locked');
+
+        const badge = isCleared ? '★ ' : (!isUnlocked ? '🔒 ' : '');
+        btn.textContent = `${badge}${stage.shortTitle}`;
+
+        btn.addEventListener('click', () => {
+          if (!isUnlocked) {
+            SoundEngine.playMismatch();
+            setDialogue(
+              'STAGE TERKUNCI',
+              'mismatch',
+              `Selesaikan Stage ${state.unlockedStageIdx + 1} terlebih dahulu untuk membuka ${stage.fullTitle}!`
+            );
+            return;
+          }
+          SoundEngine.playClick();
+          loadStage(idx);
+        });
+
+        elStageBar.appendChild(btn);
+      });
+    }
+
+    function renderCards() {
+      const rightKeys = ['Q', 'W', 'E', 'R'];
+
+      // Render Left Column (1. CONTEXT)
+      elLeftCards.innerHTML = '';
+      state.leftOrder.forEach((pair, index) => {
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = 'quiz-card';
+        card.dataset.pairId = pair.pairId;
+
+        const isMatched = state.matchedIds.has(pair.pairId);
+        const isSelected = state.selectedLeftId === pair.pairId;
+
+        if (isMatched) card.classList.add('matched');
+        else if (isSelected) card.classList.add('selected');
+
+        const verbHtml = isMatched
+          ? `<span class="blank-slot">${pair.solvedVerb}</span>`
+          : `<span class="blank-slot">${pair.blank}</span>`;
+
+        const endingHtml = isMatched
+          ? `<span class="time-clue">${pair.ending}</span>`
+          : `<span>${pair.ending}</span>`;
+
+        card.innerHTML = `
+          <span class="card-key">${index + 1}</span>
+          <span class="card-body">
+            ${pair.prefix} ${verbHtml} ${pair.objectPart} ${endingHtml}
+          </span>
+        `;
+
+        card.addEventListener('click', () => handleSelectLeft(pair.pairId));
+        elLeftCards.appendChild(card);
+      });
+
+      // Render Right Column (2. VERB & TENSE)
+      elRightCards.innerHTML = '';
+      state.rightOrder.forEach((pair, index) => {
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = 'quiz-card';
+        card.dataset.pairId = pair.pairId;
+
+        const isMatched = state.matchedIds.has(pair.pairId);
+        const isSelected = state.selectedRightId === pair.pairId;
+
+        if (isMatched) card.classList.add('matched');
+        else if (isSelected) card.classList.add('selected');
+
+        const checkPrefix = isMatched ? '✓ ' : '';
+
+        card.innerHTML = `
+          <span class="card-key">${rightKeys[index]}</span>
+          <span class="card-body">
+            <span class="verb-main">${checkPrefix}${pair.verbDisplay}</span>
+            <span class="tense-tag">${pair.tenseName}</span>
+          </span>
+        `;
+
+        card.addEventListener('click', () => handleSelectRight(pair.pairId));
+        elRightCards.appendChild(card);
+      });
+    }
+
+    function setDialogue(badgeText, mode, messageText, actionHtml = '') {
+      elDialogueBadge.textContent = badgeText;
+      elDialogueBadge.className = 'status-badge';
+      elRpgDialogue.className = 'rpg-dialogue';
+
+      if (mode === 'match') {
+        elDialogueBadge.classList.add('match');
+        elRpgDialogue.classList.add('state-match');
+      } else if (mode === 'mismatch') {
+        elDialogueBadge.classList.add('mismatch');
+        elRpgDialogue.classList.add('state-mismatch');
+      } else if (mode === 'clear') {
+        elDialogueBadge.classList.add('clear');
+        elRpgDialogue.classList.add('state-clear');
+      }
+
+      elDialogueText.textContent = messageText;
+      elDialogueAction.innerHTML = actionHtml;
+    }
+
+    function renderDexModal() {
+      elDexGrid.innerHTML = '';
+      ALL_16_TENSES.forEach((tense, idx) => {
+        const unlocked = state.masteredTenses.has(tense.id);
+        const div = document.createElement('div');
+        div.className = `dex-item${unlocked ? ' unlocked' : ''}`;
+        div.innerHTML = `
+          <div class="dex-name">${unlocked ? '★' : '🔒'} #${idx + 1} ${tense.id}</div>
+          <div class="dex-formula">${unlocked ? tense.formula : '??? (Belum Dikuasai)'}</div>
+        `;
+        elDexGrid.appendChild(div);
+      });
+    }
+
+    /* =======================================================================
+       6. CORE GAMEPLAY & MATCHING LOGIC
+       ======================================================================= */
+    function loadStage(stageIdx, keepMessage = false) {
+      state.currentStageIdx = stageIdx;
+      const stage = STAGES[stageIdx];
+      const { left, right } = generateIndependentOrders(stage.pairs);
+
+      state.leftOrder = left;
+      state.rightOrder = right;
+      state.selectedLeftId = null;
+      state.selectedRightId = null;
+      state.matchedIds = new Set();
+      state.hearts = 3;
+      state.isLockedInput = false;
+      state.stageFailed = false;
+
+      elDialogueStem.textContent = `STEM: ${stage.stemLabel}`;
+
+      if (!keepMessage) {
+        setDialogue(
+          stage.fullTitle,
+          'neutral',
+          'Semua kalimat memakai subjek & objek yang sama! Fokus pada akhir kalimat, lalu jodohkan dengan Verb & Tense yang tepat.'
+        );
+      }
+
+      updateHud();
+      renderStageTabs();
+      renderCards();
+    }
+
+    function handleSelectLeft(pairId) {
+      if (state.isLockedInput || state.stageFailed || state.matchedIds.has(pairId)) return;
+
+      if (state.selectedLeftId === pairId) {
+        state.selectedLeftId = null;
+        SoundEngine.playDeselect();
+      } else {
+        state.selectedLeftId = pairId;
+        SoundEngine.playClick();
+      }
+
+      renderCards();
+      evaluateSelection();
+    }
+
+    function handleSelectRight(pairId) {
+      if (state.isLockedInput || state.stageFailed || state.matchedIds.has(pairId)) return;
+
+      if (state.selectedRightId === pairId) {
+        state.selectedRightId = null;
+        SoundEngine.playDeselect();
+      } else {
+        state.selectedRightId = pairId;
+        SoundEngine.playClick();
+      }
+
+      renderCards();
+      evaluateSelection();
+    }
+
+    function evaluateSelection() {
+      if (!state.selectedLeftId || !state.selectedRightId) return;
+
+      const stage = STAGES[state.currentStageIdx];
+      const leftId = state.selectedLeftId;
+      const rightId = state.selectedRightId;
+
+      if (leftId === rightId) {
+        // MATCH!
+        SoundEngine.playMatch();
+        state.matchedIds.add(leftId);
+        state.selectedLeftId = null;
+        state.selectedRightId = null;
+
+        const matchedPair = stage.pairs.find(p => p.pairId === leftId);
+        state.masteredTenses.add(matchedPair.tenseName);
+        state.combo += 1;
+        const pointsEarned = 100 + (state.combo - 1) * 25;
+        state.score += pointsEarned;
+
+        updateHud();
+        renderCards();
+
+        // Check if all 4 pairs in the current stage are matched
+        if (state.matchedIds.size === stage.pairs.length) {
+          handleStageClear();
+        } else {
+          const comboText = state.combo > 1 ? ` • COMBO x${state.combo}` : '';
+          setDialogue(
+            `COCOK! +${pointsEarned}${comboText}`,
+            'match',
+            matchedPair.explanation
+          );
+        }
+      } else {
+        // MISMATCH!
+        SoundEngine.playMismatch();
+        state.isLockedInput = true;
+        state.combo = 0;
+        state.mistakesTotal += 1;
+        state.hearts = Math.max(0, state.hearts - 1);
+        updateHud();
+
+        // Apply crimson shake class to the two selected cards
+        const leftCardEl = elLeftCards.querySelector(`[data-pair-id="${leftId}"]`);
+        const rightCardEl = elRightCards.querySelector(`[data-pair-id="${rightId}"]`);
+        if (leftCardEl) leftCardEl.classList.add('mismatch');
+        if (rightCardEl) rightCardEl.classList.add('mismatch');
+
+        const targetPair = stage.pairs.find(p => p.pairId === leftId);
+
+        if (state.hearts === 0) {
+          setTimeout(() => {
+            SoundEngine.playGameOver();
+            state.stageFailed = true;
+            state.isLockedInput = false;
+            state.selectedLeftId = null;
+            state.selectedRightId = null;
+            renderCards();
+            setDialogue(
+              'NYAWA HABIS!',
+              'mismatch',
+              'Kamu sudah 3 kali salah! Tekan tombol ULANGI STAGE untuk mencoba lagi.',
+              `<button type="button" class="rpg-next-btn" id="btn-retry-stage">ULANGI STAGE ▶</button>`
+            );
+            const retryBtn = document.getElementById('btn-retry-stage');
+            if (retryBtn) {
+              retryBtn.addEventListener('click', () => {
+                SoundEngine.playClick();
+                elGameoverModal.classList.remove('open');
+                loadStage(state.currentStageIdx);
+              });
+            }
+
+            // Tampilkan pop-up Game Over dengan instruksi mengulang
+            elGameoverStageLabel.textContent = `${stage.fullTitle} GAGAL`;
+            elGameoverModal.classList.add('open');
+          }, 420);
+        } else {
+          setDialogue(
+            'KURANG TEPAT! -1 HP',
+            'mismatch',
+            `Belum cocok! Cek lagi akhir kalimat: "... ${targetPair.ending}" — waktu/situasi apa yang ditunjukkan?`
+          );
+
+          setTimeout(() => {
+            state.selectedLeftId = null;
+            state.selectedRightId = null;
+            state.isLockedInput = false;
+            renderCards();
+          }, 440);
+        }
+      }
+    }
+
+    function handleStageClear() {
+      const stage = STAGES[state.currentStageIdx];
+      state.clearedStages.add(stage.id);
+
+      // Stage clear bonus
+      const heartBonus = state.hearts * 50;
+      state.score += heartBonus;
+      updateHud();
+
+      if (state.currentStageIdx < STAGES.length - 1) {
+        state.unlockedStageIdx = Math.max(state.unlockedStageIdx, state.currentStageIdx + 1);
+      }
+      renderStageTabs();
+
+      setTimeout(() => {
+        SoundEngine.playStageClear();
+      }, 180);
+
+      const lastPair = stage.pairs[stage.pairs.length - 1];
+      const isFinalStage = state.currentStageIdx === STAGES.length - 1;
+
+      if (isFinalStage) {
+        setDialogue(
+          `STAGE 5 CLEAR! (+${heartBonus} BONUS)`,
+          'clear',
+          `Luar biasa! Kamu telah menaklukkan seluruh 5 Stage dan menguasai ke-16 English Tenses!`,
+          `<button type="button" class="rpg-next-btn" id="btn-show-victory">LIHAT TROFI 🏆</button>`
+        );
+        const vicBtn = document.getElementById('btn-show-victory');
+        if (vicBtn) {
+          vicBtn.addEventListener('click', openVictoryModal);
+        }
+      } else {
+        const nextStage = STAGES[state.currentStageIdx + 1];
+        setDialogue(
+          `STAGE ${stage.id} CLEAR! (+${heartBonus} BONUS)`,
+          'clear',
+          `Hebat! Semua 4 pasangan ${stage.shortTitle} berhasil dijodohkan. Siap lanjut ke ${nextStage.fullTitle}?`,
+          `<button type="button" class="rpg-next-btn" id="btn-next-stage">LANJUT STAGE ${stage.id + 1} ▶</button>`
+        );
+        const nextBtn = document.getElementById('btn-next-stage');
+        if (nextBtn) {
+          nextBtn.addEventListener('click', () => {
+            SoundEngine.playClick();
+            loadStage(state.currentStageIdx + 1);
+          });
+        }
+      }
+    }
+
+    function openVictoryModal() {
+      SoundEngine.playStageClear();
+      document.getElementById('vic-score').textContent = String(state.score).padStart(4, '0');
+      document.getElementById('vic-tenses').textContent = `${state.masteredTenses.size}/16`;
+
+      let rank = 'RANK S';
+      if (state.mistakesTotal >= 6) rank = 'RANK B';
+      else if (state.mistakesTotal >= 2) rank = 'RANK A';
+      document.getElementById('vic-rank').textContent = rank;
+
+      elVictoryModal.classList.add('open');
+    }
+
+    /* =======================================================================
+       7. EVENT LISTENERS (CONTROLS, MODALS & KEYBOARD SHORTCUTS)
+       ======================================================================= */
+    elBtnShuffle.addEventListener('click', () => {
+      SoundEngine.playClick();
+      loadStage(state.currentStageIdx);
+      setDialogue(
+        'KARTU DIACAK!',
+        'neutral',
+        'Posisi kartu di kedua kolom telah diacak ulang. Selamat mencocokkan!'
+      );
+    });
+
+    elBtnBgm.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const isOn = SoundEngine.toggleBgm();
+      elBtnBgm.textContent = isOn ? 'BGM: ON' : 'BGM: OFF';
+      elBtnBgm.classList.toggle('bgm-off', !isOn);
+    });
+
+    elBtnSfx.addEventListener('click', () => {
+      const isOn = SoundEngine.toggle();
+      elBtnSfx.textContent = isOn ? 'SFX: ON' : 'SFX: OFF';
+      elBtnSfx.classList.toggle('sfx-off', !isOn);
+    });
+
+    // Jalankan backsound retro otomatis saat interaksi pertama pemain (kebijakan autoplay browser)
+    const initBgmOnFirstGesture = () => {
+      SoundEngine.unlockAndStartBgm();
+      window.removeEventListener('pointerdown', initBgmOnFirstGesture);
+      window.removeEventListener('keydown', initBgmOnFirstGesture);
+    };
+    window.addEventListener('pointerdown', initBgmOnFirstGesture);
+    window.addEventListener('keydown', initBgmOnFirstGesture);
+
+    elBtnOpenDex.addEventListener('click', () => {
+      SoundEngine.playClick();
+      renderDexModal();
+      elDexModal.classList.add('open');
+    });
+
+    elBtnCloseDex.addEventListener('click', () => {
+      SoundEngine.playDeselect();
+      elDexModal.classList.remove('open');
+    });
+
+    elDexModal.addEventListener('click', (e) => {
+      if (e.target === elDexModal) {
+        SoundEngine.playDeselect();
+        elDexModal.classList.remove('open');
+      }
+    });
+
+    elBtnCloseVictory.addEventListener('click', () => {
+      SoundEngine.playDeselect();
+      elVictoryModal.classList.remove('open');
+    });
+
+    elBtnModalRetry.addEventListener('click', () => {
+      SoundEngine.playClick();
+      elGameoverModal.classList.remove('open');
+      loadStage(state.currentStageIdx);
+    });
+
+    elBtnRestartAll.addEventListener('click', () => {
+      SoundEngine.playClick();
+      elVictoryModal.classList.remove('open');
+      state.score = 0;
+      state.combo = 0;
+      state.mistakesTotal = 0;
+      state.unlockedStageIdx = 0;
+      state.clearedStages.clear();
+      state.masteredTenses.clear();
+      loadStage(0);
+    });
+
+    // Keyboard Shortcuts: 1-4 for Left Column, Q/W/E/R for Right Column, Esc to close modal
+    window.addEventListener('keydown', (e) => {
+      if (elGameoverModal.classList.contains('open')) {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          SoundEngine.playClick();
+          elGameoverModal.classList.remove('open');
+          loadStage(state.currentStageIdx);
+        }
+        return;
+      }
+
+      if (e.key === 'Escape') {
+        elDexModal.classList.remove('open');
+        elVictoryModal.classList.remove('open');
+        return;
+      }
+
+      if (elDexModal.classList.contains('open') || elVictoryModal.classList.contains('open')) {
+        return;
+      }
+
+      const key = e.key.toUpperCase();
+      if (['1', '2', '3', '4'].includes(key)) {
+        const idx = parseInt(key, 10) - 1;
+        if (state.leftOrder[idx]) handleSelectLeft(state.leftOrder[idx].pairId);
+      } else if (['Q', 'W', 'E', 'R'].includes(key)) {
+        const idx = ['Q', 'W', 'E', 'R'].indexOf(key);
+        if (state.rightOrder[idx]) handleSelectRight(state.rightOrder[idx].pairId);
+      }
+    });
+
+    // Initialize Stage 1 on Load
+    window.addEventListener('DOMContentLoaded', () => {
+      loadStage(0);
+    });
+  </script>
+</body>
+</html>
